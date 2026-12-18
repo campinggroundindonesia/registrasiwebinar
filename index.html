@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Registrasi Webinar | Camping Ground Indonesia</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #022c22;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 56px;
+      background: linear-gradient(90deg, #064e3b, #022c22);
+      border-bottom: 1.5px solid rgba(250, 204, 21, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      z-index: 20;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .top-bar .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar .brand-title {
+      color: #fde047;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+    }
+
+    .top-bar .brand-sub {
+      color: #a7f3d0;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .top-bar .badge {
+      background-color: #facc15;
+      color: #0f172a;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    #loader {
+      position: fixed;
+      top: 56px;
+      left: 0;
+      width: 100%;
+      height: calc(100% - 56px);
+      background-color: #022c22;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      z-index: 10;
+      transition: opacity 0.3s ease;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3.5px solid rgba(255, 255, 255, 0.15);
+      border-top-color: #facc15;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    #loader p {
+      color: #a7f3d0;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .iframe-wrap {
+      position: fixed;
+      top: 56px;
+      left: 0;
+      width: 100%;
+      height: calc(100% - 56px);
+      -webkit-overflow-scrolling: touch;
+      overflow-y: auto;
+      background-color: #f8fafc;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 100%;
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="brand">
+      <span class="brand-title">⛺ CAMPING GROUND INDONESIA</span>
+      <span class="brand-sub">Registrasi Webinar Gratis • Campbook X5</span>
+    </div>
+    <span class="badge">Free Webinar</span>
+  </header>
+
+  <div id="loader">
+    <div class="spinner"></div>
+    <p>Memuat formulir pendaftaran...</p>
+  </div>
+
+  <div class="iframe-wrap">
+    <iframe
+      id="gform"
+      src="https://docs.google.com/forms/d/e/1FAIpQLSeoHmYlGFPmSgJiYueMA3hwUyJOKAzV-hikMbIBFmFSNX0j_g/viewform?embedded=true"
+      loading="lazy"
+      title="Formulir Registrasi Webinar"
+      onload="hideLoader()">
+      Memuat formulir...
+    </iframe>
+  </div>
+
+  <script>
+    function hideLoader() {
+      const loader = document.getElementById('loader');
+      if (loader) {
+        loader.style.opacity = '0';
+        setTimeout(() => { loader.style.display = 'none'; }, 300);
+      }
+    }
+    setTimeout(hideLoader, 3500);
+  </script>
+
+</body>
+</html>
